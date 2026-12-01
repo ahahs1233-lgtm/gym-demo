@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-pitch: #050505;
+    --lime: #C6FF00;
+    --lime-dark: #8AB300;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.12);
+  }
+
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: "Tajawal", "Cairo", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Cairo", "Tajawal", sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card-active {
+  background: rgba(198, 255, 0, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(198, 255, 0, 0.45);
+  box-shadow: 0 0 30px rgba(198, 255, 0, 0.16);
+}
+
+.lime-glow {
+  box-shadow: 0 0 26px rgba(198, 255, 0, 0.28);
+}
+
+.lime-text-glow {
+  text-shadow: 0 0 24px rgba(198, 255, 0, 0.35);
+}
+
+/* 3D Flip Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle breathing animation for dark glass cards */
+@keyframes qowa-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 18px rgba(198, 255, 0, 0.04);
+  }
+  50% {
+    transform: scale(1.012);
+    box-shadow: 0 0 28px rgba(198, 255, 0, 0.11);
+  }
+}
+
+.animate-breathe {
+  animation: qowa-breathe 4.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide horizontal scrollbar cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

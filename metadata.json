@@ -1,0 +1,6 @@
+{
+  "name": "قوة — نادي اللياقة والنخبة",
+  "description": "تطبيق نادي قوة الرياضي — ابنِ جسمك. غيّر حياتك.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
